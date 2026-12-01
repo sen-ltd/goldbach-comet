@@ -141,3 +141,10 @@ ref/                  OEIS b-files
 ## License
 
 MIT. OEIS b-files in `ref/` are from the OEIS (CC BY-SA 4.0).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/goldbach-comet/
+- 📝 記事: https://qiita.com/sen-ltd/items/862b21cc4949837e5dce
+<!-- /sen-publish:links -->
