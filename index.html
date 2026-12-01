@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goldbach's comet — every even number as a sum of two primes</title>
+    <meta
+      name="description"
+      content="Goldbach's comet in the browser: the number of ways to write every even number as a sum of two primes, computed with one FFT, with the Hardy–Littlewood prediction on top. Plus a worker-thread census of the least Goldbach prime below 2.7 × 10^11 that rechecks OEIS A025018 / A025019, and FFT counts to 2^26 that recheck A002375, A002372 and A000954."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141518'/%3E%3Ccircle cx='9' cy='22' r='2' fill='%23338ced'/%3E%3Ccircle cx='15' cy='17' r='2' fill='%23e76624'/%3E%3Ccircle cx='21' cy='12' r='2.4' fill='%2300a888'/%3E%3Ccircle cx='25' cy='8' r='2.8' fill='%23d9b45a'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Goldbach's comet <span>n = p + q, counted</span></h1>
+        <p class="sub">
+          In 1742 Christian Goldbach wrote to Euler that every even number greater than 2 seems to be a sum of two
+          primes: 4 = 2 + 2, 28 = 5 + 23 = 11 + 17, 100 = 3 + 97 = 11 + 89 = …. Nobody has proved it; it has been
+          checked by computer up to 4 × 10<sup>18</sup>. Plot <b>how many ways</b> each even number splits and the
+          dots do not hug the x-axis: they climb in a fan with separate bright stripes, the <em>comet</em>.
+        </p>
+        <p class="sub">
+          Every count below comes from <b>one FFT</b>: square the polynomial whose coefficients mark the primes, and
+          the coefficient of x<sup>n</sup> is the number of ordered pairs p + q = n. The yellow curves are the
+          Hardy–Littlewood prediction, and the stripes are its singular factor ∏ (p − 1)/(p − 2) over the odd primes
+          p dividing n: multiples of 3 get twice as many partitions, multiples of 15 get 8/3 times as many.
+        </p>
+      </header>
+
+      <div id="wrap">
+        <div class="stage">
+          <h3>the comet <span class="dim">— ordered pairs of odd primes, every even n</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="sel">even n up to
+                <select id="selM">
+                  <option value="65536">2^16 = 65,536</option>
+                  <option value="262144">2^18 = 262,144</option>
+                  <option value="1048576" selected>2^20 = 1,048,576</option>
+                  <option value="2097152">2^21 = 2,097,152</option>
+                  <option value="far">2^24 (precomputed min/max per pixel)</option>
+                </select>
+              </label>
+              <label class="sel chk"><input type="checkbox" id="chkHL" checked /> Hardy–Littlewood</label>
+              <label class="sel chk"><input type="checkbox" id="chkRatio" /> divide by prediction</label>
+            </div>
+            <canvas id="comet" width="1280" height="720"></canvas>
+            <div class="legend">
+              <span><i class="dotc" style="background: var(--b0)"></i>n mod 3 ≠ 0</span>
+              <span><i class="dotc" style="background: var(--b1)"></i>n mod 3 = 0, n mod 5 ≠ 0</span>
+              <span><i class="dotc" style="background: var(--b2)"></i>n mod 15 = 0</span>
+              <span><i class="dotc" style="background: var(--hl)"></i>prediction for factors 1, 2, 8/3</span>
+            </div>
+            <div id="cometInfo" class="small dim"></div>
+          </div>
+
+          <h3>split a number <span class="dim">— click the comet, or type any even n up to 10^12</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <input id="inpN" value="100" spellcheck="false" />
+              <button id="btnGo" class="primary">Split</button>
+              <button id="btnRand">Random</button>
+              <button id="btnRec">A record</button>
+            </div>
+            <div id="split"></div>
+            <div id="parts"></div>
+          </div>
+
+          <h3>which prime comes first? <span class="dim">— share of even n &lt; <span id="limTxt"></span> by least p</span></h3>
+          <div class="panel">
+            <div id="histChart"></div>
+            <div id="histNote" class="small dim"></div>
+          </div>
+        </div>
+
+        <div class="side">
+          <h3>least-prime records <span class="dim">— exhaustive census</span></h3>
+          <div class="panel">
+            <div id="censusHead" class="small"></div>
+            <div class="scroll" id="recTab"></div>
+          </div>
+          <h3>FFT counts <span class="dim">— every even n &lt; 2^26</span></h3>
+          <div class="panel" id="fftTab"></div>
+          <h3>checks</h3>
+          <div class="panel" id="checks"></div>
+        </div>
+      </div>
+      <div class="tip" id="tip"></div>
+
+      <footer>
+        <a href="https://github.com/sen-ltd/goldbach-comet">source</a> · MIT · <a href="https://sen.ltd/">SEN LLC</a> · OEIS
+        data (A025018, A025019, A002375, A002372, A000954, A020481) under CC BY-SA 4.0
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

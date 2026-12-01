@@ -1,0 +1,23 @@
+{
+  "name": "goldbach-comet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Goldbach's comet in the browser: every even number as a sum of two primes, the partition counts of every even number up to 2^26 by one FFT, and a worker-thread census of the least Goldbach prime that rechecks OEIS A025018/A025019, A002375 and A000954. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "census": "node tools/census.mts 274877906944 11",
+    "fft": "node tools/fft.mts 26",
+    "verify": "node tools/verify.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

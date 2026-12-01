@@ -1,0 +1,301 @@
+{
+ "M": 67108864,
+ "lg": 26,
+ "sieveMs": 664,
+ "fftMs": 64259,
+ "maxRoundErr": 4.656612873077393e-10,
+ "checks": [
+  {
+   "id": "A002375",
+   "what": "unordered sums of two odd primes = 2n",
+   "terms": 20000,
+   "count": 0,
+   "mismatches": []
+  },
+  {
+   "id": "A002372",
+   "what": "ordered sums of two odd primes = 2n",
+   "terms": 10000,
+   "count": 0,
+   "mismatches": []
+  },
+  {
+   "id": "A000954",
+   "what": "largest even n < 2^26 with exactly k partitions",
+   "terms": 5001,
+   "count": 0,
+   "mismatches": []
+  }
+ ],
+ "hl": {
+  "samples": 4090,
+  "from": 100000,
+  "min": {
+   "n": 706208,
+   "ratio": 0.9738951710841247
+  },
+  "max": {
+   "n": 149152,
+   "ratio": 1.020980441121815
+  }
+ },
+ "edges": [
+  {
+   "below": 16,
+   "minN": 8,
+   "minR": 2,
+   "maxN": 10,
+   "maxR": 3,
+   "primorialMax": false
+  },
+  {
+   "below": 32,
+   "minN": 16,
+   "minR": 4,
+   "maxN": 24,
+   "maxR": 6,
+   "primorialMax": false
+  },
+  {
+   "below": 64,
+   "minN": 38,
+   "minR": 3,
+   "maxN": 60,
+   "maxR": 12,
+   "primorialMax": true
+  },
+  {
+   "below": 128,
+   "minN": 68,
+   "minR": 4,
+   "maxN": 120,
+   "maxR": 24,
+   "primorialMax": true
+  },
+  {
+   "below": 256,
+   "minN": 128,
+   "minR": 6,
+   "maxN": 210,
+   "maxR": 38,
+   "primorialMax": true
+  },
+  {
+   "below": 512,
+   "minN": 332,
+   "minR": 12,
+   "maxN": 510,
+   "maxR": 64,
+   "primorialMax": true
+  },
+  {
+   "below": 1024,
+   "minN": 542,
+   "minR": 19,
+   "maxN": 990,
+   "maxR": 104,
+   "primorialMax": true
+  },
+  {
+   "below": 2048,
+   "minN": 1112,
+   "minR": 32,
+   "maxN": 1890,
+   "maxR": 182,
+   "primorialMax": true
+  },
+  {
+   "below": 4096,
+   "minN": 2048,
+   "minR": 50,
+   "maxN": 3990,
+   "maxR": 326,
+   "primorialMax": true
+  },
+  {
+   "below": 8192,
+   "minN": 4208,
+   "minR": 90,
+   "maxN": 8190,
+   "maxR": 584,
+   "primorialMax": true
+  },
+  {
+   "below": 16384,
+   "minN": 8552,
+   "minR": 150,
+   "maxN": 16170,
+   "maxR": 1034,
+   "primorialMax": true
+  },
+  {
+   "below": 32768,
+   "minN": 16622,
+   "minR": 263,
+   "maxN": 30030,
+   "maxR": 1810,
+   "primorialMax": true
+  },
+  {
+   "below": 65536,
+   "minN": 33038,
+   "minR": 445,
+   "maxN": 60060,
+   "maxR": 3128,
+   "primorialMax": true
+  },
+  {
+   "below": 131072,
+   "minN": 65578,
+   "minR": 813,
+   "maxN": 120120,
+   "maxR": 5418,
+   "primorialMax": true
+  },
+  {
+   "below": 262144,
+   "minN": 131102,
+   "minR": 1415,
+   "maxN": 259350,
+   "maxR": 9680,
+   "primorialMax": true
+  },
+  {
+   "below": 524288,
+   "minN": 264548,
+   "minR": 2558,
+   "maxN": 510510,
+   "maxR": 18986,
+   "primorialMax": true
+  },
+  {
+   "below": 1048576,
+   "minN": 524872,
+   "minR": 4582,
+   "maxN": 1021020,
+   "maxR": 34150,
+   "primorialMax": true
+  },
+  {
+   "below": 2097152,
+   "minN": 1050332,
+   "minR": 8260,
+   "maxN": 2042040,
+   "maxR": 61472,
+   "primorialMax": true
+  },
+  {
+   "below": 4194304,
+   "minN": 2105746,
+   "minR": 14933,
+   "maxN": 4084080,
+   "maxR": 111434,
+   "primorialMax": true
+  },
+  {
+   "below": 8388608,
+   "minN": 4197904,
+   "minR": 27104,
+   "maxN": 8168160,
+   "maxR": 201796,
+   "primorialMax": true
+  },
+  {
+   "below": 16777216,
+   "minN": 8389028,
+   "minR": 49382,
+   "maxN": 16546530,
+   "maxR": 383798,
+   "primorialMax": true
+  },
+  {
+   "below": 33554432,
+   "minN": 16792712,
+   "minR": 90440,
+   "maxN": 33093060,
+   "maxR": 703366,
+   "primorialMax": true
+  },
+  {
+   "below": 67108864,
+   "minN": 33630392,
+   "minR": 166172,
+   "maxN": 65615550,
+   "maxR": 1296546,
+   "primorialMax": true
+  }
+ ],
+ "smallest": [
+  {
+   "k": 1,
+   "last": 12
+  },
+  {
+   "k": 2,
+   "last": 68
+  },
+  {
+   "k": 3,
+   "last": 128
+  },
+  {
+   "k": 4,
+   "last": 152
+  },
+  {
+   "k": 5,
+   "last": 188
+  },
+  {
+   "k": 6,
+   "last": 332
+  },
+  {
+   "k": 7,
+   "last": 398
+  },
+  {
+   "k": 8,
+   "last": 368
+  },
+  {
+   "k": 9,
+   "last": 488
+  },
+  {
+   "k": 10,
+   "last": 632
+  },
+  {
+   "k": 11,
+   "last": 692
+  },
+  {
+   "k": 12,
+   "last": 626
+  }
+ ],
+ "lastFew": [
+  {
+   "k": 1000,
+   "last": 190562
+  },
+  {
+   "k": 2000,
+   "last": 445268
+  },
+  {
+   "k": 3000,
+   "last": 714128
+  },
+  {
+   "k": 4000,
+   "last": 999802
+  },
+  {
+   "k": 5000,
+   "last": 1299244
+  }
+ ],
+ "minCountTopHalf": 83086
+}
